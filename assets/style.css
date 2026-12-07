@@ -1,0 +1,90 @@
+/* Kerouz Studio: shared styles. Colours match Floorplan Studio. */
+:root {
+  --ink: #24221f;
+  --ink-2: #5d5850;
+  --dim: #8f897d;
+  --paper: #fbfaf6;
+  --grid: #eee9de;
+  --line: #ddd5c5;
+  --accent: #d9541e;
+  --accent-soft: #fbe6dc;
+  --card: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f1ede4; --ink-2: #c9c2b5; --dim: #968f82;
+    --paper: #1c1b19; --grid: #26241f; --line: #3a3732;
+    --accent: #f07a45; --accent-soft: #3a2519; --card: #24221f;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+header.site { padding: 22px 0; }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { font-weight: 700; letter-spacing: -0.01em; color: var(--ink); font-size: 18px; }
+.brand:hover { text-decoration: none; }
+nav.site a { color: var(--ink-2); margin-left: 20px; font-size: 15px; }
+
+main { padding: 24px 0 64px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 36px 40px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.04);
+}
+@media (max-width: 600px) { .card { padding: 26px 22px; } }
+
+h1 { font-size: 40px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+h2 { font-size: 22px; letter-spacing: -0.01em; margin: 34px 0 8px; }
+h3 { font-size: 17px; margin: 22px 0 4px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+li { margin-bottom: 6px; }
+.lede { font-size: 20px; color: var(--ink-2); margin-bottom: 22px; }
+.muted { color: var(--dim); font-size: 14px; }
+
+.hero { display: flex; align-items: center; gap: 28px; margin-bottom: 8px; }
+.hero img { width: 128px; height: 128px; flex: none; }
+@media (max-width: 600px) { .hero { flex-direction: column; align-items: flex-start; } }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 6px; }
+.button {
+  display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
+  background: var(--accent); color: #fff;
+}
+.button.secondary { background: var(--accent-soft); color: var(--accent); }
+.button:hover { text-decoration: none; filter: brightness(1.05); }
+.button.disabled { background: var(--line); color: var(--ink-2); cursor: default; }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin-top: 12px; }
+.feature { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.feature h3 { margin-top: 0; }
+.feature p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+.app-row { display: flex; align-items: center; gap: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); }
+.app-row:hover { text-decoration: none; border-color: var(--accent); }
+.app-row img { width: 72px; height: 72px; flex: none; }
+.app-row strong { display: block; font-size: 19px; }
+.app-row span { color: var(--ink-2); font-size: 15px; }
+
+.contact { background: var(--accent-soft); border-radius: 12px; padding: 18px 20px; margin: 18px 0; }
+.contact p { margin: 0 0 6px; }
+.contact p:last-child { margin: 0; }
+
+footer.site { padding: 0 0 40px; color: var(--dim); font-size: 14px; }
+footer.site a { color: var(--dim); margin-right: 16px; }
